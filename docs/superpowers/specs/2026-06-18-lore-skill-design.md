@@ -69,7 +69,7 @@ E:\Work\lore-skill\
 | Detection gate | Is `lore` on PATH (CLI)? Is the cwd a Lore repo? For SDK: is the language binding installed / is `LORE_BUILD_PATH` needed? If not present → stop and tell the user (no silent fallback to git/p4). |
 | Non-interactive invocation + return codes | CLI invocation notes + the canonical SDK pattern `Lore.<op>(globals, args).callback(handler).wait()` returning `0`/non-zero, plus the `log_configure` / `global_callback` / `shutdown` lifecycle. |
 | Goal-directed planning | Lighter than ushell's, but the "work backwards from the artifact, verify preconditions" loop: commit → staged files → repo exists → installed. |
-| Quick reference | **Two** "Want to… | Command/Call" tables: one **CLI**, one **SDK** (operations like `repository_create`, `repository_clone`, `file_stage`, `revision_commit`, `branch_push`, `repository_status`, `repository_clone`, `shutdown`). |
+| Quick reference | **Two** "Want to… | Command/Call" tables: one **CLI** (verbs like `lore init`/`commit`/… — captured live, **not** assumed), one **SDK** (operations like `repository_create`, `file_stage`, `revision_commit`, `branch_push`, `repository_clone`, `repository_status`, `shutdown`). CLI verbs and SDK operation names are **not** assumed to map 1:1 — each table is grounded independently. |
 | Concept clarifications ("Zen ↔ UAT" analog) | **offline vs online mode**; **globals-args vs op-args**; **callback/event model** (`LoreEventTag`, `LoreEventFFI.get_data()`). |
 | Load reference when… | Pointers into `concepts.md`, `setup.md`, `cli.md`, `troubleshooting.md`, and `sdk/*`. |
 | Anti-patterns | Don't assume git/Perforce syntax; don't skip `shutdown`; don't forget `offline=True` for local-only work; don't hand-roll FFI when the fluent API covers it; don't invent CLI verbs. |
@@ -91,10 +91,12 @@ The skill must not hallucinate. Each area is tied to a source of truth:
 |---|---|---|
 | Concepts/architecture | `epicgames.github.io/lore` (explanation, system-design) + `lore.org` | High |
 | CLI reference | **Live `lore --help` capture from a Docker container** (Linux image with the Lore CLI installed), cross-checked against `epicgames.github.io/lore` Reference | High — grounded in real CLI output, not doc-scraping |
-| Python SDK | Cloned `lore-python` (`example.py`, `example-native.py`, `README`) | High |
+| Python SDK | Cloned `lore-python` (`example.py`, `example-native.py`, `README`); **plus** generated `lore.types` introspected after building `lore-python` inside the Docker container (the clone ships only `lore/__init__.py` — types are generated at build time) | High |
 | JS / C# / Go SDKs | Cloned `lore-js`, `lore-dotnet`, `lore-go` repos | Medium-High (pending clone/scrape) |
 
 **Rule applied to the author (Claude):** the same "don't invent" discipline the skill preaches applies while writing it. Anything that can't be verified from a source is flagged as unverified rather than fabricated. CLI flag detail that can't be confirmed from docs is marked accordingly.
+
+**Version stamp:** Lore is new and fast-moving, so `SKILL.md` records the Lore CLI version and the SDK repo commit hashes it was verified against (captured in Phase 1), so future readers know its freshness baseline.
 
 ## 8. Implementation Phases (for the plan)
 
