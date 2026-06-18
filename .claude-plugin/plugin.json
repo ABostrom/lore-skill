@@ -6,5 +6,6 @@
   "author": {
     "name": "Aaron"
   },
+  "license": "MIT",
   "keywords": ["lore", "version-control", "vcs", "epic-games", "sdk", "cli"]
 }
