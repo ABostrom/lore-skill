@@ -1,3 +1,6 @@
+# Raw grounding captures (source-of-truth material) — not shipped
+_grounding/
+
 # Cloned upstream SDK repos used only as grounding material — not shipped
 _reference-lore-python/
 _reference-lore-js/

@@ -1,0 +1,14 @@
+{
+  "name": "lore-tools",
+  "owner": {
+    "name": "Aaron"
+  },
+  "description": "Tools for working with Lore, Epic's content-addressed version control system.",
+  "plugins": [
+    {
+      "name": "lore",
+      "source": "./",
+      "description": "Use and learn Lore: setup, CLI, concepts, and all language SDKs."
+    }
+  ]
+}

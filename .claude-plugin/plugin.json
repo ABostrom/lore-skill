@@ -1,0 +1,10 @@
+{
+  "name": "lore",
+  "displayName": "Lore",
+  "version": "0.1.0",
+  "description": "Use and learn Lore (Epic's content-addressed version control system): setup, CLI, core concepts, and the Python, JavaScript, C#, and Go SDKs.",
+  "author": {
+    "name": "Aaron"
+  },
+  "keywords": ["lore", "version-control", "vcs", "epic-games", "sdk", "cli"]
+}
