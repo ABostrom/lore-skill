@@ -17,7 +17,7 @@ Lore is Epic's open-source, content-addressed version control system for code **
 ## Iron rules
 
 1. **Every CLI command accepts `--help`.** Run `lore <cmd> --help` before guessing flags — flags differ per subcommand and Lore is pre-1.0 (it changes between minor versions).
-2. **Don't invent commands or SDK operations.** If a verb isn't in the Quick Reference below (or `reference/cli.md`), or an op isn't in `_grounding/python-types.txt` / `reference/sdk/model.md`, look it up. **CLI verb names are NOT the same as SDK operation names** — never assume `lore commit` maps to a method called `commit` (it's `revision_commit`).
+2. **Don't invent commands or SDK operations.** If a verb isn't in the Quick Reference below (or `reference/cli.md`), or an op isn't in `reference/sdk/model.md`, look it up. **CLI verb names are NOT the same as SDK operation names** — never assume `lore commit` maps to a method called `commit` (it's `revision_commit`).
 3. **Know whether you're offline or online before acting.** The `--offline` global flag (CLI) / `offline=True` global arg (SDK) is load-bearing. Local-only work (create, stage, commit, branch, diff against cached data) needs no network; push/clone/sync against a remote do. Offline mode never makes network round-trips and never lazy-fetches.
 4. **SDK calls bracket their lifecycle:** `log_configure` first, `shutdown` last. Every operation is `Lore.<op>(globals, args).callback(handler).wait()`. Skipping `shutdown` leaks the native runtime.
 
@@ -48,7 +48,7 @@ from lore.types.args import LoreGlobalArgs, LoreRepositoryCreateArgs
 from lore.types.enums import LoreEventTag
 
 Lore.log_configure(LoreLogConfig(file=True, file_path=LOG))   # 1. first
-Lore.global_callback(LoreEventTag.LOG, logger)                # register global handler
+Lore.global_callback(LoreEventTag.LOG, logger)                # optional: process-wide handler
 g = LoreGlobalArgs(repository_path=PATH, offline=True)        # globals (offline!)
 a = LoreRepositoryCreateArgs(repository_url="lore://local/x") # op-specific args
 result = Lore.repository_create(g, a).callback(handler).wait()# operation: globals, args
@@ -69,7 +69,7 @@ Online goals add: push (`lore push`) requires a remote + authentication (`lore l
 
 ## Quick reference — CLI
 
-CLI verbs only; all confirmed against `_grounding/cli-help/`. Globals like `--repository`, `--offline`, `--identity` apply to all.
+CLI verbs only (captured live from `lore --help`; full flag detail in `reference/cli.md`). Globals like `--repository`, `--offline`, `--identity` apply to all.
 
 | Want to… | Command |
 |---|---|
@@ -83,11 +83,11 @@ CLI verbs only; all confirmed against `_grounding/cli-help/`. Globals like `--re
 | Unstage / reset a path | `lore unstage <path>` / `lore reset <path>` |
 | Commit staged changes | `lore commit '<message>' --identity <id>` |
 | Show revision history | `lore history` |
-| Diff two revisions of a file | `lore diff <file>` |
+| Diff a file (vs current revision) | `lore diff <file>` |
 | List / create / switch branches | `lore branch list` / `lore branch create <name>` / `lore branch switch <name>` |
 | Push commits to remote | `lore push [branch]` |
 | Sync to a repository state | `lore sync [revision]` |
-| Lock a file | `lore lock <file>` |
+| Lock a file | `lore lock acquire <file>` |
 | Authenticate the CLI | `lore login [remote-url]` |
 | Manage auth tokens/identities | `lore auth` (e.g. `lore auth list`) |
 | Run / start / stop a service process | `lore service run` / `lore service start` / `lore service stop` |
@@ -99,7 +99,7 @@ CLI verbs only; all confirmed against `_grounding/cli-help/`. Globals like `--re
 
 ## Quick reference — SDK
 
-SDK operations only, from `_grounding/python-types.txt`. These are `Lore.<op>(globals, args)` methods — **names are NOT the CLI verbs.** Full surface in `reference/sdk/model.md`.
+SDK operations only. These are `Lore.<op>(globals, args)` methods — **names are NOT the CLI verbs.** Full surface in `reference/sdk/model.md`.
 
 | Want to… | Call |
 |---|---|
@@ -141,4 +141,4 @@ SDK operations only, from `_grounding/python-types.txt`. These are `Lore.<op>(gl
 - **Don't skip `shutdown`.** Every SDK session ends with `Lore.shutdown()` (and starts with `log_configure`), or the native runtime leaks.
 - **Don't forget offline mode for local-only work.** If there's no remote (or you don't want network), pass `--offline` / `offline=True`; otherwise operations may try to reach a server and stall or fail.
 - **Don't hand-roll FFI** (`lore.native` / the raw C ABI) when the fluent `Lore.<op>(...).callback().wait()` API covers the task. Drop to native only for operations the high-level API genuinely doesn't expose.
-- **Don't invent CLI verbs or SDK ops.** If it isn't in the Quick Reference, `reference/cli.md`, or `_grounding/python-types.txt`, it doesn't exist — and don't assume a CLI verb and an SDK op share a name.
+- **Don't invent CLI verbs or SDK ops.** If it isn't in the Quick Reference, `reference/cli.md`, or `reference/sdk/model.md`, it doesn't exist — and don't assume a CLI verb and an SDK op share a name.
