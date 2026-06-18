@@ -1,0 +1,10 @@
+# Cloned upstream SDK repos used only as grounding material — not shipped
+_reference-lore-python/
+_reference-lore-js/
+_reference-lore-dotnet/
+_reference-lore-go/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
