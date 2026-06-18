@@ -90,7 +90,7 @@ The skill must not hallucinate. Each area is tied to a source of truth:
 | Area | Grounding source | Confidence |
 |---|---|---|
 | Concepts/architecture | `epicgames.github.io/lore` (explanation, system-design) + `lore.org` | High |
-| CLI reference | `epicgames.github.io/lore` How-To (install CLI, deploy local server) + Reference (CLI commands) | Medium — `lore` CLI is **not installed locally**, so detail comes from docs, not live `--help` capture |
+| CLI reference | **Live `lore --help` capture from a Docker container** (Linux image with the Lore CLI installed), cross-checked against `epicgames.github.io/lore` Reference | High — grounded in real CLI output, not doc-scraping |
 | Python SDK | Cloned `lore-python` (`example.py`, `example-native.py`, `README`) | High |
 | JS / C# / Go SDKs | Cloned `lore-js`, `lore-dotnet`, `lore-go` repos | Medium-High (pending clone/scrape) |
 
@@ -98,7 +98,7 @@ The skill must not hallucinate. Each area is tied to a source of truth:
 
 ## 8. Implementation Phases (for the plan)
 
-1. **Ground** — clone `lore-js`, `lore-dotnet`, `lore-go`; scrape `epicgames.github.io/lore` (concepts, CLI reference, how-to install/server, auth); read `lore-python/examples/example-native.py` and the generated types surface. Capture verbatim command/API names.
+1. **Ground** — (a) stand up a **Docker container** (Linux) with the Lore CLI installed and capture `lore --help` for the top level and every subcommand; (b) clone `lore-js`, `lore-dotnet`, `lore-go`; (c) scrape `epicgames.github.io/lore` (concepts, CLI reference, how-to install/server, auth); (d) read `lore-python/examples/example-native.py` and the generated types surface. Capture verbatim command/API names. The container install method (prebuilt release binary vs `cargo build` vs the lib bundled with `pip install lore-vcs`) is determined at the start of this phase.
 2. **Plugin scaffold** — `.claude-plugin/plugin.json` + `marketplace.json` (schema verified against current docs), `README.md`, `.gitignore` (exclude `_reference-*`).
 3. **SKILL.md** — write the router using the §5 anatomy.
 4. **reference/concepts.md** + **setup.md** + **cli.md** + **troubleshooting.md**.
@@ -107,6 +107,6 @@ The skill must not hallucinate. Each area is tied to a source of truth:
 
 ## 9. Open Questions / Risks
 
-- **CLI verification gap:** without a local `lore` install, CLI detail relies on docs. Mitigation: scrape the official CLI reference thoroughly; flag unverified flags; recommend the user run `lore --help` to confirm where possible.
+- **CLI grounding via Docker:** CLI detail is captured live from `lore --help` inside a Docker container, removing the doc-only risk. Residual dependency: the Docker engine must be running, and a working Linux install path for the Lore CLI must be confirmed in Phase 1 (release binary, `cargo build`, or pip-bundled lib). If the container path fails, fall back to doc-scraping with unverified flags marked.
 - **Plugin schema drift:** verify `plugin.json` / `marketplace.json` format against current Claude Code plugin docs before finalizing.
 - **Non-Python SDK shape:** confirmed only after cloning those repos; the per-language pages depend on what each repo actually exposes.
