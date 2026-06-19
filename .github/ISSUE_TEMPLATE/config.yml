@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Lore documentation
+    url: https://epicgames.github.io/lore/
+    about: Official Lore docs — check here first for questions about Lore itself.
+  - name: Lore community (Discord)
+    url: https://discord.gg/E4SFJKRPbg
+    about: Ask the Lore community about the VCS itself (not this skill).

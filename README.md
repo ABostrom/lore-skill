@@ -1,5 +1,9 @@
 # lore-skill
 
+[![Validate](https://github.com/ABostrom/lore-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/ABostrom/lore-skill/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757)
+
 A Claude Code plugin that teaches you to use and learn [Lore](https://lore.org) — Epic's content-addressed VCS — directly inside your AI assistant.
 
 > **Community project. Not affiliated with or endorsed by Epic Games.**
