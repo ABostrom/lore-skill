@@ -1,0 +1,12 @@
+# Normalize line endings: treat files as text and check out with LF,
+# which stops the CRLF warnings on Windows clones.
+* text=auto eol=lf
+
+# Be explicit for the text file types in this repo.
+*.md   text eol=lf
+*.json text eol=lf
+*.py   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.sh   text eol=lf
+LICENSE text eol=lf

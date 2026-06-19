@@ -1,0 +1,44 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate plugin (source of truth)
+        run: python scripts/validate_plugin.py
+
+      # Optional: run the official Claude plugin validator if it can be installed.
+      # This is best-effort only — its absence or failure to install must NOT
+      # fail the job. The Python script above is the source of truth.
+      - name: Optional - claude plugin validate
+        continue-on-error: true
+        shell: bash
+        run: |
+          set +e
+          if command -v claude >/dev/null 2>&1; then
+            echo "Found claude CLI; running 'claude plugin validate .'"
+            claude plugin validate .
+            echo "claude plugin validate exit code: $?"
+          elif command -v npm >/dev/null 2>&1; then
+            echo "Attempting to install @anthropic-ai/claude-code (best-effort)..."
+            if npm install -g @anthropic-ai/claude-code >/dev/null 2>&1; then
+              claude plugin validate . || echo "claude plugin validate reported issues (non-blocking)"
+            else
+              echo "Could not install claude CLI; skipping (non-blocking)."
+            fi
+          else
+            echo "No claude CLI and no npm available; skipping (non-blocking)."
+          fi
+          exit 0
