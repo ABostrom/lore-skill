@@ -14,9 +14,8 @@ Symptom-keyed. Find your error or symptom below. Each entry: *Symptom* → *Like
   ```
   lore commit '<message>' --identity <your-name>
   ```
-- **Fix (persistent):** Add an `identity` key to `.lore/config.toml` in the repository root so it applies to every subsequent commit without needing the flag:
+- **Fix (persistent):** Add a top-level `identity` key to `.lore/config.toml` in the repository root so it applies to every subsequent commit without needing the flag:
   ```toml
-  [commit]
   identity = "your-name"
   ```
   After adding this, `lore commit '<message>'` succeeds without `--identity`.
@@ -179,7 +178,7 @@ Lore.log_configure(
 )
 ```
 
-This writes structured debug output to a file. Combine with a `global_callback` on `LoreEventTag.LOG` to surface log events in-process as well. Log levels range from `NONE` through `ERROR`; `DEBUG` is the most verbose. Always call `log_configure` before any other `Lore.*` call — configuring it after operations have started may miss early events.
+This writes structured debug output to a file. Combine with a `global_callback` on `LoreEventTag.LOG` to surface log events in-process as well. Log levels run `NONE`(0), `TRACE`(1), `DEBUG`(2), `INFO`(3), `WARN`(4), `ERROR`(5) — lower values capture more (`TRACE` is most verbose, `DEBUG` close behind; `NONE` disables logging). See `reference/sdk/model.md` §5 for the full table. Always call `log_configure` before any other `Lore.*` call — configuring it after operations have started may miss early events.
 
 ---
 
@@ -189,7 +188,7 @@ This writes structured debug output to a file. Combine with a `global_callback` 
 |---|---|
 | Any `lore` invocation fails immediately | `lore --version` — confirms the binary is on PATH |
 | Repo-shaped failure | Check `.lore/` exists in the target directory |
-| Commit fails | Check for `--identity` flag or `[commit] identity` in `.lore/config.toml` |
+| Commit fails | Check for `--identity` flag or a top-level `identity` in `.lore/config.toml` |
 | Push/clone fails | `lore auth list` — confirms a stored credential exists |
 | Offline op stalls or errors on network | Confirm `--offline` is passed; confirm the operation supports offline mode |
 | SDK import fails | `pip show lore-vcs`; check `lore/types/` directory exists (run generators if not) |

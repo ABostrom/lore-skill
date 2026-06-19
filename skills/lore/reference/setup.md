@@ -136,7 +136,7 @@ Key options:
 
 ### Offline mode
 
-Pass `--offline` (CLI global flag) to work entirely against the local store. Offline mode supports: `repository create`, `stage`, `commit`, `branch`, `diff`, and `history`. It never makes network round-trips and never lazy-fetches content from a remote.
+Pass `--offline` (CLI global flag) to work entirely against the local store. Offline mode supports: `repository create`, `stage`, `commit`, `branch` (including `branch switch`), `diff`, and `history`. It never makes network round-trips and never lazy-fetches content from a remote.
 
 ```bash
 lore repository create lore://local/myproject --repository ./myproject --offline

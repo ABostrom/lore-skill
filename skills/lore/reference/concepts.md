@@ -78,7 +78,7 @@ Two modes control whether Lore is allowed to touch the network.
 **Offline mode** (`--offline` CLI global / `offline=True` SDK global arg):
 
 - Works entirely against the local mutable + immutable store.
-- Supports: `repository create`, `stage`, `commit`, `branch`, `diff`, `branch switch`.
+- Supports: `repository create`, `stage`, `commit`, `branch` (including `branch switch`), `diff`, `history`.
 - Never makes network round-trips. Never lazy-fetches missing fragments — operations either succeed with cached data or decline cleanly.
 - Use this when there is no remote, when network is unavailable, or when you don't want any implicit fetching.
 
